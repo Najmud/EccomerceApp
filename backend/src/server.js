@@ -1,10 +1,10 @@
 import express from 'express';
 import path from "path";
-// import {ENV} from "./config/env.js";
+import {ENV} from "./config/env.js";
 
 const app = express();
 
-// const __dirname = path.resolve()
+const __dirname = path.resolve()
 
 app.get("/api/health", (req, res) => {
   res.status(200).json({message:'Hello, World!'});
@@ -12,14 +12,14 @@ app.get("/api/health", (req, res) => {
 );
 ///// check for production environment
 
-// if (ENV.NODE_ENV === 'production') {
-//   app.use(express.static(path.join(__dirname, '../admin/dist')));
-//   app.get('/{*any} ', (req, res) => {
-//     res.sendFile(path.join(__dirname, '../admin','dist', 'index.html'));
-//   });
-// }
+if (ENV.NODE_ENV === 'production') {
+  app.use(express.static(path.join(__dirname, '../admin/dist')));
+  app.get('/{*any} ', (req, res) => {
+    res.sendFile(path.join(__dirname, '../admin','dist', 'index.html'));
+  });
+}
 
 
-app.listen(3000, () => {
-  console.log('Server is running  feon http://localhost:3000');
+app.listen(ENV.PORT, () => {
+  console.log('Server is running on http://localhost:3000');
 });
